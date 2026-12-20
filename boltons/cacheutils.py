@@ -783,13 +783,13 @@ class ThresholdCounter:
     def __getitem__(self, key):
         return self._count_map[key][0]
 
-    def __len__(self):
+    def __len__(self) -> int:
         return len(self._count_map)
 
-    def __contains__(self, key):
+    def __contains__(self, key: Hashable) -> bool:
         return key in self._count_map
 
-    def iterkeys(self):
+    def iterkeys(self) -> Iterator[Hashable]:
         return iter(self._count_map)
 
     def keys(self):

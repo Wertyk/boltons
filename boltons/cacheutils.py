@@ -884,10 +884,10 @@ class MinIDMap:
     def __iter__(self) -> Iterator[Hashable]:
         return iter(self.mapping)
 
-    def __len__(self):
+    def __len__(self) -> int:
         return self.mapping.__len__()
 
-    def iteritems(self):
+    def iteritems(self) -> Iterator[Tuple[Hashable, int]]:
         return iter((k, self.mapping[k][0]) for k in iter(self.mapping))
 
 

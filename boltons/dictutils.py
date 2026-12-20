@@ -72,6 +72,7 @@ from __future__ import annotations
 from collections.abc import KeysView, ValuesView, ItemsView
 from collections.abc import Iterable
 from typing import Any, List, Tuple
+from typing import Iterator
 from typing import Type
 from typing import TypeVar
 from itertools import zip_longest
@@ -447,14 +448,14 @@ class OrderedMultiDict(dict):
         if not values:
             del self._map[k]
 
-    def _remove_all(self, k):
+    def _remove_all(self, k: Any) -> None:
         values = self._map[k]
         while values:
             cell = values.pop()
             cell[PREV][NEXT], cell[NEXT][PREV] = cell[NEXT], cell[PREV]
         del self._map[k]
 
-    def iteritems(self, multi=False):
+    def iteritems(self, multi: bool = False) -> Iterator[Tuple[Any, Any]]:
         """Iterate over the OMD's items in insertion order. By default,
         yields only the most-recently inserted value for each key. Set
         *multi* to ``True`` to get all inserted items.
@@ -469,7 +470,7 @@ class OrderedMultiDict(dict):
             for key in self.iterkeys():
                 yield key, self[key]
 
-    def iterkeys(self, multi=False):
+    def iterkeys(self, multi: bool = False) -> Iterator[Any]:
         """Iterate over the OMD's keys in insertion order. By default, yields
         each key once, according to the most recent insertion. Set
         *multi* to ``True`` to get all keys, including duplicates, in

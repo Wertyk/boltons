@@ -291,7 +291,7 @@ class OrderedMultiDict(dict):
         """
         return cls([(k, default) for k in keys])
 
-    def update(self, E, **F):
+    def update(self, E: Any, **F: Any) -> None:
         """Add items from a dictionary or iterable (and/or keyword arguments),
         overwriting values under an existing key. See
         :meth:`dict.update` for more details.
@@ -322,7 +322,7 @@ class OrderedMultiDict(dict):
             self[k] = F[k]
         return
 
-    def update_extend(self, E, **F):
+    def update_extend(self, E: Any, **F: Any) -> None:
         """Add items from a dictionary, iterable, and/or keyword
         arguments without overwriting existing items present in the
         dictionary. Like :meth:`update`, but adds to existing keys
@@ -341,7 +341,7 @@ class OrderedMultiDict(dict):
         for k, v in iterator:
             self_add(k, v)
 
-    def __setitem__(self, k, v):
+    def __setitem__(self, k: Any, v: Any) -> None:
         if super().__contains__(k):
             self._remove_all(k)
         self._insert(k, v)

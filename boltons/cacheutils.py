@@ -71,6 +71,7 @@ import weakref
 import itertools
 from operator import attrgetter
 from typing import Any, Callable, Dict, Iterable, List, Optional
+from typing import Iterator
 from collections.abc import Hashable
 from typing import TYPE_CHECKING, Type
 from typing import TypeVar
@@ -738,14 +739,14 @@ class ThresholdCounter:
             self._cur_bucket += 1
         return
 
-    def elements(self):
+    def elements(self) -> Iterator[Hashable]:
         """Return an iterator of all the common elements tracked by the
         counter. Yields each key as many times as it has been seen.
         """
         repeaters = itertools.starmap(itertools.repeat, self.iteritems())
         return itertools.chain.from_iterable(repeaters)
 
-    def most_common(self, n=None):
+    def most_common(self, n: Optional[int] = None) -> List[Tuple[Hashable, int]]:
         """Get the top *n* keys and counts as tuples. If *n* is omitted,
         returns all the pairs.
         """
@@ -756,7 +757,7 @@ class ThresholdCounter:
             return ret
         return ret[:n]
 
-    def get_common_count(self):
+    def get_common_count(self) -> int:
         """Get the sum of counts for keys exceeding the configured data
         threshold.
         """

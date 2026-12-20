@@ -495,7 +495,9 @@ class CachedMethod:
     """Similar to :class:`CachedFunction`, this type is used by
     :func:`cachedmethod` to wrap methods in caching logic.
     """
-    def __init__(self, func, cache, scoped=True, typed=False, key=None):
+    def __init__(self, func: Callable[..., Any], cache: Any,
+                 scoped: bool = True, typed: bool = False,
+                 key: Optional[Callable[..., Any]] = None) -> None:
         self.func = func
         self.__isabstractmethod__ = getattr(func, '__isabstractmethod__', False)
         if isinstance(cache, str):
@@ -508,7 +510,7 @@ class CachedMethod:
                             ' dict-like object, or callable returning'
                             ' a dict-like object, not %r' % cache)
         else:
-            def _get_cache(obj):
+            def _get_cache(obj: Any) -> Any:
                 return cache
             self.get_cache = _get_cache
         self.scoped = scoped
@@ -516,7 +518,7 @@ class CachedMethod:
         self.key_func = key or make_cache_key
         self.bound_to = None
 
-    def __get__(self, obj, objtype=None):
+    def __get__(self, obj: Any, objtype: Optional[Type[Any]] = None) -> CachedMethod:
         if obj is None:
             return self
         cls = self.__class__
@@ -525,7 +527,7 @@ class CachedMethod:
         ret.bound_to = obj
         return ret
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, *args: Any, **kwargs: Any) -> Any:
         if self.bound_to is None:
             obj, args = args[0], args[1:]
         else:

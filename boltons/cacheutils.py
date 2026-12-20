@@ -401,14 +401,14 @@ class _HashedKey(list):
     """
     __slots__ = 'hash_value'
 
-    def __init__(self, key):
+    def __init__(self, key: Any) -> None:
         self[:] = key
         self.hash_value = hash(tuple(key))
 
-    def __hash__(self):
+    def __hash__(self) -> int:
         return self.hash_value
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return f'{self.__class__.__name__}({list.__repr__(self)})'
 
 

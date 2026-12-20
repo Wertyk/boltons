@@ -72,6 +72,7 @@ import itertools
 from operator import attrgetter
 from typing import Any, Callable, Dict, Iterable, List, Optional
 from typing import TYPE_CHECKING, Type
+from typing import TypeVar
 
 if TYPE_CHECKING:
     from types import TracebackType
@@ -99,6 +100,7 @@ except ImportError:
 
 PREV, NEXT, KEY, VALUE = range(4)   # names for the link fields
 DEFAULT_MAX_SIZE = 128
+_T = TypeVar('_T')
 
 
 class LRI(dict):
@@ -242,7 +244,7 @@ class LRI(dict):
             super().__setitem__(key, value)
         return
 
-    def __getitem__(self, key):
+    def __getitem__(self, key: Any) -> Any:
         with self._lock:
             try:
                 link = self._link_lookup[key]
@@ -256,14 +258,14 @@ class LRI(dict):
             self.hit_count += 1
             return link[VALUE]
 
-    def get(self, key, default=None):
+    def get(self, key: Any, default: Optional[_T] = None) -> Any:
         try:
             return self[key]
         except KeyError:
             self.soft_miss_count += 1
             return default
 
-    def __delitem__(self, key):
+    def __delitem__(self, key: Any) -> None:
         with self._lock:
             super().__delitem__(key)
             self._remove_from_ll(key)

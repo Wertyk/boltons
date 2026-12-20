@@ -328,15 +328,15 @@ class LRI(dict):
                 setitem(k, F[k])
             return
 
-    def __ior__(self, other):
+    def __ior__(self, other: object) -> LRI:
         self.update(other)
         return self
 
-    def __eq__(self, other):
+    def __eq__(self, other: object) -> bool:
         with self._lock:
             return super().__eq__(other)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         cn = self.__class__.__name__
         val_map = super().__repr__()
         return ('%s(max_size=%r, on_miss=%r, values=%s)'

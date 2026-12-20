@@ -454,10 +454,12 @@ class CachedFunction:
     """This type is used by :func:`cached`, below. Instances of this
     class are used to wrap functions in caching logic.
     """
-    def __init__(self, func, cache, scoped=True, typed=False, key=None):
-        self.func = func
+    def __init__(self, func: Callable[..., Any], cache: Any,
+                 scoped: bool = True, typed: bool = False,
+                 key: Optional[Callable[..., Any]] = None) -> None:
+        self.func: Callable[..., Any] = func
         if callable(cache):
-            self.get_cache = cache
+            self.get_cache: Callable[[], Any] = cache
         elif not (callable(getattr(cache, '__getitem__', None))
                   and callable(getattr(cache, '__setitem__', None))):
             raise TypeError('expected cache to be a dict-like object,'
@@ -467,11 +469,11 @@ class CachedFunction:
             def _get_cache():
                 return cache
             self.get_cache = _get_cache
-        self.scoped = scoped
-        self.typed = typed
-        self.key_func = key or make_cache_key
+        self.scoped: bool = scoped
+        self.typed: bool = typed
+        self.key_func: Callable[..., Any] = key or make_cache_key
 
-    def __call__(self, *args, **kwargs):
+    def __call__(self, *args: Any, **kwargs: Any) -> Any:
         cache = self.get_cache()
         key_args = (self.func,) + args if self.scoped else args
         key = self.key_func(key_args, kwargs, typed=self.typed)
@@ -481,7 +483,7 @@ class CachedFunction:
             ret = cache[key] = self.func(*args, **kwargs)
         return ret
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         cn = self.__class__.__name__
         if self.typed or not self.scoped:
             return ("%s(func=%r, scoped=%r, typed=%r)"

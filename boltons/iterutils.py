@@ -118,7 +118,7 @@ def split(src, sep=None, maxsplit=None):
     return list(split_iter(src, sep, maxsplit))
 
 
-def split_iter(src, sep=None, maxsplit=None):
+def split_iter(src, sep=None, maxsplit=None) -> object:
     """Splits an iterable based on a separator, *sep*, a max of
     *maxsplit* times (no max by default). *sep* can be:
 
@@ -621,7 +621,7 @@ def backoff(start, stop, count=None, factor=2.0, jitter=False):
                              factor=factor, jitter=jitter))
 
 
-def backoff_iter(start, stop, count=None, factor=2.0, jitter=False):
+def backoff_iter(start, stop, count=None, factor=2.0, jitter=False) -> object:
     """Generates a sequence of geometrically-increasing floats, suitable
     for usage with `exponential backoff`_. Starts with *start*,
     increasing by *factor* until *stop* is reached, optionally
@@ -1157,7 +1157,7 @@ def remap(
         exit=default_exit,
         cache: bool = True,
         **kwargs,
-):
+) -> object:
     """The remap ("recursive map") function is used to traverse and
     transform nested structures. Lists, tuples, sets, and dictionaries
     are just a few of the data structures nested into heterogeneous
@@ -1376,7 +1376,7 @@ class PathAccessError(KeyError, IndexError, TypeError):
                 % (self.seg, self.path, self.exc))
 
 
-def get_path(root, path, default=_UNSET):
+def get_path(root, path, default=_UNSET) -> object:
     """Retrieve a value from a nested object via a tuple representing the
     lookup path.
 
@@ -1437,7 +1437,7 @@ def get_path(root, path, default=_UNSET):
     return cur
 
 
-def research(root, query=lambda p, k, v: True, reraise=False, enter=default_enter):
+def research(root, query=lambda p, k, v: True, reraise=False, enter=default_enter) -> object:
     """The :func:`research` function uses :func:`remap` to recurse over
     any data nested in *root*, and find values which match a given
     criterion, specified by the *query* callable.

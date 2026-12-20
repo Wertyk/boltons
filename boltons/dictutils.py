@@ -70,6 +70,7 @@ thanks to `Mark Williams`_ for all his help.
 from __future__ import annotations
 
 from collections.abc import KeysView, ValuesView, ItemsView
+from collections.abc import Iterable
 from typing import Any, List, Tuple
 from itertools import zip_longest
 
@@ -200,7 +201,7 @@ class OrderedMultiDict(dict):
         _map.clear()
         self.root[:] = [self.root, self.root, None]
 
-    def _insert(self, k, v):
+    def _insert(self, k: Any, v: Any) -> None:
         root = self.root
         cells = self._map.setdefault(k, [])
         last = root[PREV]
@@ -208,7 +209,7 @@ class OrderedMultiDict(dict):
         last[NEXT] = root[PREV] = cell
         cells.append(cell)
 
-    def add(self, k, v):
+    def add(self, k: Any, v: Any) -> None:
         """Add a single value *v* under a key *k*. Existing values under *k*
         are preserved.
         """
@@ -216,7 +217,7 @@ class OrderedMultiDict(dict):
         self._insert(k, v)
         values.append(v)
 
-    def addlist(self, k, v):
+    def addlist(self, k: Any, v: Iterable[Any]) -> None:
         """Add an iterable of values underneath a specific key, preserving
         any values already under that key.
 

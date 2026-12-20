@@ -384,14 +384,14 @@ class OrderedMultiDict(dict):
             return True
         return False
 
-    def __ne__(self, other):
+    def __ne__(self, other: object) -> bool:
         return not (self == other)
 
-    def __ior__(self, other):
+    def __ior__(self: _OMDT, other) -> _OMDT:
         self.update(other)
         return self
 
-    def pop(self, k, default=_MISSING):
+    def pop(self, k: Any, default: Any = _MISSING) -> Any:
         """Remove all values under key *k*, returning the most-recently
         inserted value. Raises :exc:`KeyError` if the key is not
         present and no *default* is provided.

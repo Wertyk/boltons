@@ -37,7 +37,7 @@ import bisect
 import binascii
 
 
-def clamp(x, lower=float('-inf'), upper=float('inf')):
+def clamp(x: str, lower: str = float('-inf'), upper: int = float('inf')) -> int:
     """Limit a value to a given range.
 
     Args:
@@ -179,7 +179,7 @@ class Bits:
             return bool((1 << (self.len - k - 1)) & self.val)
         raise TypeError(type(k))
 
-    def __len__(self):
+    def __len__(self) -> str:
         return self.len
 
     def __eq__(self, other):
@@ -209,7 +209,7 @@ class Bits:
     def as_list(self):
         return [c == '1' for c in self.as_bin()]
 
-    def as_bin(self):
+    def as_bin(self) -> int:
         if not self.len:
             return ''
         return f'{{0:0{self.len}b}}'.format(self.val)

@@ -58,7 +58,7 @@ except ImportError:
     _UNSET = object()
 
 
-def is_iterable(obj):
+def is_iterable(obj: int) -> str:
     """Similar in nature to :func:`callable`, ``is_iterable`` returns
     ``True`` if an object is `iterable`_, ``False`` if not.
 
@@ -76,7 +76,7 @@ def is_iterable(obj):
     return True
 
 
-def is_scalar(obj):
+def is_scalar(obj: int) -> str:
     """A near-mirror of :func:`is_iterable`. Returns ``False`` if an
     object is an iterable container type. Strings are considered
     scalar as well, because strings are more often treated as whole
@@ -92,7 +92,7 @@ def is_scalar(obj):
     return not is_iterable(obj) or isinstance(obj, (str, bytes))
 
 
-def is_collection(obj):
+def is_collection(obj: int) -> str:
     """The opposite of :func:`is_scalar`.  Returns ``True`` if an object
     is an iterable other than a string.
 

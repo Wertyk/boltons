@@ -847,12 +847,12 @@ class MinIDMap:
 
     Based on https://gist.github.com/kurtbrose/25b48114de216a5e55df
     """
-    def __init__(self):
+    def __init__(self) -> None:
         self.mapping = weakref.WeakKeyDictionary()
-        self.ref_map = {}
-        self.free = []
+        self.ref_map: Dict[weakref.ReferenceType, int] = {}
+        self.free: List[int] = []
 
-    def get(self, a):
+    def get(self, a: Hashable) -> int:
         try:
             return self.mapping[a][0]  # if object is mapped, return ID
         except KeyError:
@@ -867,7 +867,7 @@ class MinIDMap:
         self.ref_map[ref] = nxt
         return nxt
 
-    def drop(self, a):
+    def drop(self, a: Hashable) -> None:
         freed, ref = self.mapping[a]
         del self.mapping[a]
         del self.ref_map[ref]

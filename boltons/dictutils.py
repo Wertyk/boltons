@@ -627,10 +627,10 @@ class OrderedMultiDict(dict):
         """
         return list(self.iteritems(multi=multi))
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Any]:
         return self.iterkeys()
 
-    def __reversed__(self):
+    def __reversed__(self) -> Iterator[Any]:
         root = self.root
         curr = root[PREV]
         lengths = {}
@@ -644,7 +644,7 @@ class OrderedMultiDict(dict):
             lengths[k] += 1
             curr = curr[PREV]
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         cn = self.__class__.__name__
         kvs = ', '.join([repr((k, v)) for k, v in self.iteritems(multi=True)])
         return f'{cn}([{kvs}])'

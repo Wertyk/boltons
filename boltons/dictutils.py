@@ -402,7 +402,7 @@ class OrderedMultiDict(dict):
                 raise KeyError(k)
         return default
 
-    def popall(self, k, default=_MISSING):
+    def popall(self, k: Any, default: Any = _MISSING) -> Any:
         """Remove all values under key *k*, returning them in the form of
         a list. Raises :exc:`KeyError` if the key is not present and no
         *default* is provided.
@@ -414,7 +414,7 @@ class OrderedMultiDict(dict):
             return super_self.pop(k)
         return super_self.pop(k, default)
 
-    def poplast(self, k=_MISSING, default=_MISSING):
+    def poplast(self, k: Any = _MISSING, default: Any = _MISSING) -> Any:
         """Remove and return the most-recently inserted value under the key
         *k*, or the most-recently inserted key if *k* is not
         provided. If no values remain under *k*, it will be removed
@@ -440,7 +440,7 @@ class OrderedMultiDict(dict):
             super().__delitem__(k)
         return v
 
-    def _remove(self, k):
+    def _remove(self, k: Any) -> None:
         values = self._map[k]
         cell = values.pop()
         cell[PREV][NEXT], cell[NEXT][PREV] = cell[NEXT], cell[PREV]

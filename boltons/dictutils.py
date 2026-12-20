@@ -72,6 +72,8 @@ from __future__ import annotations
 from collections.abc import KeysView, ValuesView, ItemsView
 from collections.abc import Iterable
 from typing import Any, List, Tuple
+from typing import Type
+from typing import TypeVar
 from itertools import zip_longest
 
 try:
@@ -82,6 +84,7 @@ except ImportError:
 
 
 PREV, NEXT, KEY, VALUE, SPREV, SNEXT = range(6)
+_OMDT = TypeVar('_OMDT', bound='OrderedMultiDict')
 
 
 __all__ = ['MultiDict', 'OMD', 'OrderedMultiDict', 'OneToOne', 'ManyToMany', 'subdict', 'FrozenDict']
@@ -267,7 +270,7 @@ class OrderedMultiDict(dict):
         super().clear()
         self._clear_ll()
 
-    def setdefault(self, k, default=_MISSING):
+    def setdefault(self, k: Any, default: Any = _MISSING) -> Any:
         """If key *k* is in the dictionary, return its value. If not, insert
         *k* with a value of *default* and return *default*. *default*
         defaults to ``None``. See :meth:`dict.setdefault` for more
@@ -277,12 +280,12 @@ class OrderedMultiDict(dict):
             self[k] = None if default is _MISSING else default
         return self[k]
 
-    def copy(self):
+    def copy(self) -> OrderedMultiDict:
         "Return a shallow copy of the dictionary."
         return self.__class__(self.iteritems(multi=True))
 
     @classmethod
-    def fromkeys(cls, keys, default=None):
+    def fromkeys(cls: Type[_OMDT], keys: Iterable[Any], default: Any = None) -> _OMDT:
         """Create a dictionary from a list of keys, with all the values
         set to *default*, or ``None`` if *default* is not set.
         """

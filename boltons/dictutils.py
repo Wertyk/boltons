@@ -347,14 +347,14 @@ class OrderedMultiDict(dict):
         self._insert(k, v)
         super().__setitem__(k, [v])
 
-    def __getitem__(self, k):
+    def __getitem__(self, k: Any) -> Any:
         return super().__getitem__(k)[-1]
 
-    def __delitem__(self, k):
+    def __delitem__(self, k: Any) -> None:
         super().__delitem__(k)
         self._remove_all(k)
 
-    def __eq__(self, other):
+    def __eq__(self, other: Any) -> bool:
         if self is other:
             return True
         try:

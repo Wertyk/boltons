@@ -295,13 +295,13 @@ class LRI(dict):
             super().clear()
             self._init_ll()
 
-    def copy(self):
+    def copy(self) -> LRI:
         with self._lock:
             return self.__class__(max_size=self.max_size,
                                   values=self._get_flattened_ll()[1:],
                                   on_miss=self.on_miss)
 
-    def setdefault(self, key, default=None):
+    def setdefault(self, key: Any, default: Any = None) -> Any:
         with self._lock:
             try:
                 return self[key]
@@ -310,7 +310,7 @@ class LRI(dict):
                 self[key] = default
                 return default
 
-    def update(self, E=(), **F):
+    def update(self, E: Any = (), **F: Any) -> None:
         # E and F are throwback names to the dict() __doc__
         with self._lock:
             setitem = self.__setitem__

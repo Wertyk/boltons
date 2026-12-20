@@ -72,6 +72,7 @@ from __future__ import annotations
 from collections.abc import KeysView, ValuesView, ItemsView
 from collections.abc import Iterable
 from typing import Any, List, Tuple
+from typing import Callable, Optional
 from typing import Iterator
 from typing import Type
 from typing import TypeVar
@@ -492,7 +493,7 @@ class OrderedMultiDict(dict):
                     yield k
                 curr = curr[NEXT]
 
-    def itervalues(self, multi=False):
+    def itervalues(self, multi: bool = False) -> Iterator[Any]:
         """Iterate over the OMD's values in insertion order. By default,
         yields the most-recently inserted value per unique key.  Set
         *multi* to ``True`` to get all values according to insertion
@@ -501,7 +502,7 @@ class OrderedMultiDict(dict):
         for k, v in self.iteritems(multi=multi):
             yield v
 
-    def todict(self, multi=False):
+    def todict(self, multi: bool = False) -> dict[Any, Any]:
         """Gets a basic :class:`dict` of the items in this dictionary. Keys
         are the same as the OMD, values are the most recently inserted
         values for each key.
@@ -514,7 +515,7 @@ class OrderedMultiDict(dict):
             return {k: self.getlist(k) for k in self}
         return {k: self[k] for k in self}
 
-    def sorted(self, key=None, reverse=False):
+    def sorted(self, key: Optional[Callable[[Tuple[Any, Any]], Any]] = None, reverse: bool = False) -> OrderedMultiDict:
         """Similar to the built-in :func:`sorted`, except this method returns
         a new :class:`OrderedMultiDict` sorted by the provided key
         function, optionally reversed.

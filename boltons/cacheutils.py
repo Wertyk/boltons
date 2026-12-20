@@ -71,16 +71,22 @@ import weakref
 import itertools
 from operator import attrgetter
 from typing import Any, Callable, Dict, Iterable, List, Optional
+from typing import TYPE_CHECKING, Type
+
+if TYPE_CHECKING:
+    from types import TracebackType
 
 try:
     from threading import RLock
 except Exception:
     class RLock:
         'Dummy reentrant lock for builds without threads'
-        def __enter__(self):
+        def __enter__(self) -> None:
             pass
 
-        def __exit__(self, exctype, excinst, exctb):
+        def __exit__(self, exctype: Optional[Type[BaseException]],
+                     excinst: Optional[BaseException],
+                     exctb: Optional[TracebackType]) -> None:
             pass
 
 try:

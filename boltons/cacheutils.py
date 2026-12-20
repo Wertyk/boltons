@@ -873,15 +873,15 @@ class MinIDMap:
         del self.ref_map[ref]
         heapq.heappush(self.free, freed)
 
-    def _clean(self, ref):
+    def _clean(self, ref: weakref.ReferenceType) -> None:
         print(self.ref_map[ref])
         heapq.heappush(self.free, self.ref_map[ref])
         del self.ref_map[ref]
 
-    def __contains__(self, a):
+    def __contains__(self, a: Hashable) -> bool:
         return a in self.mapping
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Hashable]:
         return iter(self.mapping)
 
     def __len__(self):

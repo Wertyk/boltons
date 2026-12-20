@@ -71,6 +71,7 @@ import weakref
 import itertools
 from operator import attrgetter
 from typing import Any, Callable, Dict, Iterable, List, Optional
+from collections.abc import Hashable
 from typing import TYPE_CHECKING, Type
 from typing import TypeVar
 from typing import Tuple
@@ -374,7 +375,7 @@ class LRU(LRI):
     Other than the size-limiting caching behavior and statistics,
     ``LRU`` acts like its parent class, the built-in Python :class:`dict`.
     """
-    def __getitem__(self, key):
+    def __getitem__(self, key: Hashable) -> Any:
         with self._lock:
             try:
                 link = self._get_link_and_move_to_front_of_ll(key)

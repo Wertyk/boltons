@@ -803,15 +803,15 @@ class ThresholdCounter:
     def values(self):
         return list(self.itervalues())
 
-    def iteritems(self):
+    def iteritems(self) -> Iterator[Tuple[Hashable, int]]:
         count_map = self._count_map
         for k in count_map:
             yield (k, count_map[k][0])
 
-    def items(self):
+    def items(self) -> List[Tuple[Hashable, int]]:
         return list(self.iteritems())
 
-    def get(self, key, default=0):
+    def get(self, key: Hashable, default: Optional[int] = 0) -> Optional[int]:
         "Get count for *key*, defaulting to 0."
         try:
             return self[key]

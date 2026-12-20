@@ -541,7 +541,7 @@ class CachedMethod:
             ret = cache[key] = self.func(obj, *args, **kwargs)
         return ret
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         cn = self.__class__.__name__
         args = (cn, self.func, self.scoped, self.typed)
         if self.bound_to is not None:
@@ -550,7 +550,9 @@ class CachedMethod:
         return ("%s(func=%r, scoped=%r, typed=%r)" % args)
 
 
-def cached(cache, scoped=True, typed=False, key=None):
+def cached(cache: Any, scoped: bool = True, typed: bool = False,
+           key: Optional[Callable[..., Any]] = None
+           ) -> Callable[[Callable[..., _T]], Callable[..., _T]]:
     """Cache any function with the cache object of your choosing. Note
     that the function wrapped should take only `hashable`_ arguments.
 
@@ -588,7 +590,9 @@ def cached(cache, scoped=True, typed=False, key=None):
     return cached_func_decorator
 
 
-def cachedmethod(cache, scoped=True, typed=False, key=None):
+def cachedmethod(cache: Any, scoped: bool = True, typed: bool = False,
+                 key: Optional[Callable[..., Any]] = None
+                 ) -> Callable[[Callable[..., _T]], Callable[..., _T]]:
     """Similar to :func:`cached`, ``cachedmethod`` is used to cache
     methods based on their arguments, using any :class:`dict`-like
     *cache* object.

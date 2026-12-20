@@ -73,6 +73,7 @@ from operator import attrgetter
 from typing import Any, Callable, Dict, Iterable, List, Optional
 from typing import TYPE_CHECKING, Type
 from typing import TypeVar
+from typing import Tuple
 
 if TYPE_CHECKING:
     from types import TracebackType
@@ -167,7 +168,7 @@ class LRI(dict):
         print('***')
         return
 
-    def _get_flattened_ll(self):
+    def _get_flattened_ll(self) -> List[Tuple[Any, Any]]:
         flattened_list = []
         link = self._anchor
         while True:
@@ -177,7 +178,7 @@ class LRI(dict):
                 break
         return flattened_list
 
-    def _get_link_and_move_to_front_of_ll(self, key):
+    def _get_link_and_move_to_front_of_ll(self, key: Any) -> List[Any]:
         # find what will become the newest link. this may raise a
         # KeyError, which is useful to __getitem__ and __setitem__
         newest = self._link_lookup[key]
@@ -195,7 +196,7 @@ class LRI(dict):
         newest[NEXT] = anchor
         return newest
 
-    def _set_key_and_add_to_front_of_ll(self, key, value):
+    def _set_key_and_add_to_front_of_ll(self, key: Any, value: Any) -> None:
         # create a new link and place it immediately before anchor
         # (invariant 2).
         anchor = self._anchor

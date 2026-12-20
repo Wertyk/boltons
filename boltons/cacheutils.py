@@ -202,7 +202,7 @@ class LRI(dict):
         second_newest[NEXT] = anchor[PREV] = newest
         self._link_lookup[key] = newest
 
-    def _set_key_and_evict_last_in_ll(self, key, value):
+    def _set_key_and_evict_last_in_ll(self, key: Any, value: Any) -> Any:
         # the link after anchor is the oldest in the linked list
         # (invariant 3).  the current anchor becomes a link that holds
         # the newest key, and the oldest link becomes the new anchor
@@ -220,14 +220,14 @@ class LRI(dict):
         self._link_lookup[key] = oldanchor
         return evicted
 
-    def _remove_from_ll(self, key):
+    def _remove_from_ll(self, key: Any) -> None:
         # splice a link out of the list and drop it from our lookup
         # table.
         link = self._link_lookup.pop(key)
         link[PREV][NEXT] = link[NEXT]
         link[NEXT][PREV] = link[PREV]
 
-    def __setitem__(self, key, value):
+    def __setitem__(self, key: Any, value: Any) -> None:
         with self._lock:
             try:
                 link = self._get_link_and_move_to_front_of_ll(key)

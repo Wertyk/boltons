@@ -179,11 +179,11 @@ class OrderedMultiDict(dict):
     def __getstate__(self) -> List[Tuple[Any, Any]]:
         return list(self.iteritems(multi=True))
 
-    def __setstate__(self, state):
+    def __setstate__(self, state: List[Tuple[Any, Any]]) -> None:
         self.clear()
         self.update_extend(state)
 
-    def __reduce__(self):
+    def __reduce__(self) -> Tuple[type, Tuple[()], List[Tuple[Any, Any]]]:
         # The default dict-subclass reduce includes a dictitems iterator
         # whose entries are reapplied via __setitem__ after __setstate__,
         # collapsing each key's multiple values down to a single value.

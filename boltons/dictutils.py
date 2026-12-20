@@ -67,7 +67,10 @@ thanks to `Mark Williams`_ for all his help.
 
 """
 
+from __future__ import annotations
+
 from collections.abc import KeysView, ValuesView, ItemsView
+from typing import Any, List, Tuple
 from itertools import zip_longest
 
 try:
@@ -157,12 +160,12 @@ class OrderedMultiDict(dict):
        behavior, just use :meth:`~OrderedMultiDict.todict()`.
 
     """
-    def __new__(cls, *a, **kw):
+    def __new__(cls, *a: Any, **kw: Any) -> OrderedMultiDict:
         ret = super().__new__(cls)
         ret._clear_ll()
         return ret 
     
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         if len(args) > 1:
             raise TypeError('%s expected at most 1 argument, got %s'
                             % (self.__class__.__name__, len(args)))
@@ -173,7 +176,7 @@ class OrderedMultiDict(dict):
         if kwargs:
             self.update(kwargs)
 
-    def __getstate__(self):
+    def __getstate__(self) -> List[Tuple[Any, Any]]:
         return list(self.iteritems(multi=True))
 
     def __setstate__(self, state):

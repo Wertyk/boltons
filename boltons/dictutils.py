@@ -540,7 +540,7 @@ class OrderedMultiDict(dict):
         cls = self.__class__
         return cls(sorted(self.iteritems(multi=True), key=key, reverse=reverse))
 
-    def sortedvalues(self, key=None, reverse=False):
+    def sortedvalues(self, key: Optional[Callable[[Any], Any]] = None, reverse: bool = False) -> OrderedMultiDict:
         """Returns a copy of the :class:`OrderedMultiDict` with the same keys
         in the same order as the original OMD, but the values within
         each keyspace have been sorted according to *key* and
@@ -582,7 +582,7 @@ class OrderedMultiDict(dict):
             ret.add(k, sorted_val_map[k].pop())
         return ret
 
-    def inverted(self):
+    def inverted(self) -> OrderedMultiDict:
         """Returns a new :class:`OrderedMultiDict` with values and keys
         swapped, like creating dictionary transposition or reverse
         index.  Insertion order is retained and all keys and values
@@ -599,7 +599,7 @@ class OrderedMultiDict(dict):
         """
         return self.__class__((v, k) for k, v in self.iteritems(multi=True))
 
-    def counts(self):
+    def counts(self) -> OrderedMultiDict:
         """Returns a mapping from key to number of values inserted under that
         key. Like :py:class:`collections.Counter`, but returns a new
         :class:`OrderedMultiDict`.

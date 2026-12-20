@@ -792,15 +792,15 @@ class ThresholdCounter:
     def iterkeys(self) -> Iterator[Hashable]:
         return iter(self._count_map)
 
-    def keys(self):
+    def keys(self) -> List[Hashable]:
         return list(self.iterkeys())
 
-    def itervalues(self):
+    def itervalues(self) -> Iterator[int]:
         count_map = self._count_map
         for k in count_map:
             yield count_map[k][0]
 
-    def values(self):
+    def values(self) -> List[int]:
         return list(self.itervalues())
 
     def iteritems(self) -> Iterator[Tuple[Hashable, int]]:

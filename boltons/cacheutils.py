@@ -75,6 +75,7 @@ from collections.abc import Hashable
 from typing import TYPE_CHECKING, Type
 from typing import TypeVar
 from typing import Tuple
+from typing import Union
 
 if TYPE_CHECKING:
     from types import TracebackType
@@ -644,18 +645,18 @@ class cachedproperty:
     allows the cache to be cleared with :func:`delattr`, or through
     manipulating the object's ``__dict__``.
     """
-    def __init__(self, func):
+    def __init__(self, func: Callable[[Any], _T]) -> None:
         self.__doc__ = getattr(func, '__doc__')
         self.__isabstractmethod__ = getattr(func, '__isabstractmethod__', False)
         self.func = func
 
-    def __get__(self, obj, objtype=None):
+    def __get__(self, obj: Any, objtype: Optional[Type[Any]] = None) -> Union[Any, cachedproperty]:
         if obj is None:
             return self
         value = obj.__dict__[self.func.__name__] = self.func(obj)
         return value
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         cn = self.__class__.__name__
         return f'<{cn} func={self.func}>'
 

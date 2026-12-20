@@ -410,9 +410,9 @@ class _HashedKey(list):
         return f'{self.__class__.__name__}({list.__repr__(self)})'
 
 
-def make_cache_key(args, kwargs, typed=False,
-                   kwarg_mark=_KWARG_MARK,
-                   fasttypes=frozenset([int, str, frozenset, type(None)])):
+def make_cache_key(args: Iterable[Any], kwargs: Dict[str, Any], typed: bool = False,
+                   kwarg_mark: object = _KWARG_MARK,
+                   fasttypes: frozenset = frozenset([int, str, frozenset, type(None)])) -> Any:
     """Make a generic key from a function's positional and keyword
     arguments, suitable for use in caches. Arguments within *args* and
     *kwargs* must be `hashable`_. If *typed* is ``True``, ``3`` and

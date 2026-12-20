@@ -240,7 +240,7 @@ class OrderedMultiDict(dict):
             self_insert(k, subv)
         values.extend(v)
 
-    def get(self, k, default=None):
+    def get(self, k: Any, default: Any = None) -> Any:
         """Return the value for key *k* if present in the dictionary, else
         *default*. If *default* is not given, ``None`` is returned.
         This method never raises a :exc:`KeyError`.
@@ -249,7 +249,7 @@ class OrderedMultiDict(dict):
         """
         return super().get(k, [default])[-1]
 
-    def getlist(self, k, default=_MISSING):
+    def getlist(self, k: Any, default: Any = _MISSING) -> Any:
         """Get all values for key *k* as a list, if *k* is in the
         dictionary, else *default*. The list returned is a copy and
         can be safely mutated. If *default* is not given, an empty
@@ -262,7 +262,7 @@ class OrderedMultiDict(dict):
                 return []
             return default
 
-    def clear(self):
+    def clear(self) -> None:
         "Empty the dictionary."
         super().clear()
         self._clear_ll()

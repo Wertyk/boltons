@@ -59,6 +59,8 @@ Learn more about `caching algorithms on Wikipedia
 
 """
 
+from __future__ import annotations
+
 # TODO: TimedLRI
 # TODO: support 0 max_size?
 
@@ -68,6 +70,7 @@ import math
 import weakref
 import itertools
 from operator import attrgetter
+from typing import Any, Callable, Dict, Iterable, List, Optional
 
 try:
     from threading import RLock
@@ -114,8 +117,9 @@ class LRI(dict):
     >>> cap_cache.hit_count, cap_cache.miss_count, cap_cache.soft_miss_count
     (3, 1, 1)
     """
-    def __init__(self, max_size=DEFAULT_MAX_SIZE, values=None,
-                 on_miss=None):
+    def __init__(self, max_size: int = DEFAULT_MAX_SIZE,
+                 values: Optional[Iterable[Any]] = None,
+                 on_miss: Optional[Callable[[Any], Any]] = None) -> None:
         if max_size <= 0:
             raise ValueError('expected max_size > 0, not %r' % max_size)
         self.hit_count = self.miss_count = self.soft_miss_count = 0
@@ -140,15 +144,15 @@ class LRI(dict):
     #    always only one, and its KEY and VALUE are both _MISSING.
     # 2) the most recently accessed node comes immediately before 'anchor'.
     # 3) the least recently accessed node comes immediately after 'anchor'.
-    def _init_ll(self):
+    def _init_ll(self) -> None:
         anchor = []
         anchor[:] = [anchor, anchor, _MISSING, _MISSING]
         # a link lookup table for finding linked list links in O(1)
         # time.
-        self._link_lookup = {}
+        self._link_lookup: Dict[Any, List[Any]] = {}
         self._anchor = anchor
 
-    def _print_ll(self):
+    def _print_ll(self) -> None:
         print('***')
         for (key, val) in self._get_flattened_ll():
             print(key, val)

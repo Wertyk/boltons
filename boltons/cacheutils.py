@@ -705,22 +705,22 @@ class ThresholdCounter:
 
     """
     # TODO: hit_count/miss_count?
-    def __init__(self, threshold=0.001):
+    def __init__(self, threshold: float = 0.001) -> None:
         if not 0 < threshold < 1:
             raise ValueError('expected threshold between 0 and 1, not: %r'
                              % threshold)
 
         self.total = 0
-        self._count_map = {}
+        self._count_map: Dict[Hashable, List[int]] = {}
         self._threshold = threshold
         self._thresh_count = math.ceil(1 / threshold)
         self._cur_bucket = 1
 
     @property
-    def threshold(self):
+    def threshold(self) -> float:
         return self._threshold
 
-    def add(self, key):
+    def add(self, key: Hashable) -> None:
         """Increment the count of *key* by 1, automatically adding it if it
         does not exist.
 

@@ -33,10 +33,12 @@ A small set of utilities useful for debugging misbehaving
 applications. Currently this focuses on ways to use :mod:`pdb`, the
 built-in Python debugger.
 """
+from __future__ import annotations
 
 import sys
 import time
 from reprlib import Repr
+from typing import Hashable, Mapping, Optional, Tuple
 
 try:
     from .typeutils import make_sentinel
@@ -47,7 +49,7 @@ except ImportError:
 __all__ = ['pdb_on_signal', 'pdb_on_exception', 'wrap_trace']
 
 
-def pdb_on_signal(signalnum=None):
+def pdb_on_signal(signalnum: Optional[int] = None) -> None:
     """Installs a signal handler for *signalnum*, which defaults to
     ``SIGINT``, or keyboard interrupt/ctrl-c. This signal handler
     launches a :mod:`pdb` breakpoint. Results vary in concurrent
@@ -75,7 +77,7 @@ def pdb_on_signal(signalnum=None):
     return
 
 
-def pdb_on_exception(limit=100):
+def pdb_on_exception(limit: int = 100) -> None:
     """Installs a handler which, instead of exiting, attaches a
     post-mortem pdb console whenever an unhandled exception is
     encountered.
@@ -112,10 +114,12 @@ brief_repr = _repr_obj.repr
 
 
 # events: call, return, get, set, del, raise
-def trace_print_hook(event, label, obj, attr_name,
-                     args=(), kwargs={}, result=_UNSET):
-    fargs = (event.ljust(6), time.time(), label.rjust(10),
-             obj.__class__.__name__, attr_name)
+def trace_print_hook(event: str, label: str, obj: object, attr_name: object,
+                     args: Tuple[object, ...] = (),
+                     kwargs: Mapping[Hashable, object] = {},
+                     result: object = _UNSET) -> None:
+    fargs: Tuple[object, ...] = (event.ljust(6), time.time(), label.rjust(10),
+                                obj.__class__.__name__, attr_name)
     if event == 'get':
         tmpl = '%s %s - %s - %s.%s -> %s'
         fargs += (brief_repr(result),)

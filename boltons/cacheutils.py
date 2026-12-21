@@ -274,7 +274,7 @@ class LRI(dict):
             super().__delitem__(key)
             self._remove_from_ll(key)
 
-    def pop(self, key, default=_MISSING):
+    def pop(self, key: Hashable, default: _T = _MISSING) -> Any:
         # NB: hit/miss counts are bypassed for pop()
         with self._lock:
             try:
@@ -287,13 +287,13 @@ class LRI(dict):
                 self._remove_from_ll(key)
             return ret
 
-    def popitem(self):
+    def popitem(self) -> Tuple[Hashable, object]:
         with self._lock:
             item = super().popitem()
             self._remove_from_ll(item[0])
             return item
 
-    def clear(self):
+    def clear(self) -> None:
         with self._lock:
             super().clear()
             self._init_ll()

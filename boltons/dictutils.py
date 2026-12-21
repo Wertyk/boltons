@@ -388,7 +388,7 @@ class OrderedMultiDict(dict):
     def __ne__(self, other: object) -> bool:
         return not (self == other)
 
-    def __ior__(self: _OMDT, other) -> _OMDT:
+    def __ior__(self: _OMDT, other: object) -> _OMDT:
         self.update(other)
         return self
 
@@ -609,7 +609,7 @@ class OrderedMultiDict(dict):
         super_getitem = super().__getitem__
         return self.__class__((k, len(super_getitem(k))) for k in self)
 
-    def keys(self, multi=False):
+    def keys(self, multi: bool = False):
         """Returns a list containing the output of :meth:`iterkeys`.  See
         that method's docs for more details.
         """

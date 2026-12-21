@@ -34,9 +34,14 @@ applications. Currently this focuses on ways to use :mod:`pdb`, the
 built-in Python debugger.
 """
 
+from __future__ import annotations
+
 import sys
 import time
 from reprlib import Repr
+from typing import Callable, Iterable, Optional, Tuple, TypeVar, Union
+
+_T = TypeVar('_T')
 
 try:
     from .typeutils import make_sentinel
@@ -138,8 +143,11 @@ def trace_print_hook(event, label, obj, attr_name,
     return
 
 
-def wrap_trace(obj, hook=trace_print_hook,
-               which=None, events=None, label=None):
+def wrap_trace(obj: _T,
+               hook: Callable[..., object] = trace_print_hook,
+               which=None,
+               events: Optional[Union[str, Iterable[str]]] = None,
+               label: Optional[str] = None) -> _T:
     """Monitor an object for interactions. Whenever code calls a method,
     gets an attribute, or sets an attribute, an event is called. By
     default the trace output is printed, but a custom tracing *hook*
@@ -278,7 +286,7 @@ def wrap_trace(obj, hook=trace_print_hook,
         type_name = 'Traced' + cls_name
 
     if hasattr(obj, '__mro__'):
-        bases = (obj.__class__,)
+        bases: Tuple[type, ...] = (obj.__class__,)
     else:
         # need new-style class for even basic wrapping of callables to
         # work. getattribute won't work for old-style classes of course.
